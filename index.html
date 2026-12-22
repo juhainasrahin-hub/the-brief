@@ -33,7 +33,7 @@ header p{color:var(--soft);max-width:56ch;margin-top:6px}
 <header><div class="in">
 <div class="mark">The Brief</div>
 <h1>المصادر الرسمية لكل حلقة</h1>
-<p>اختر الحلقة وافتح المصدر مباشرة. الأحدث أولاً.</p>
+<p>اختر الحلقة وافتح المصدر مباشرة.</p>
 <div class="go"><a href="https://www.linkedin.com/in/juhaina-srahin-jcpa">لينكدإن</a><a href="https://www.instagram.com/juhaina.jcpa/">إنستغرام</a></div>
 </div></header>
 <style>
@@ -75,7 +75,7 @@ const E=[
 {n:"01",at:"2026-12-04T13:00",h:"هل تتغيّر محاسبة العملات المشفّرة؟",k:"IASB",s:"مشروع قيد الدراسة",l:[["IASB Update, November 2026",U+"news-and-events/updates/iasb/2026/iasb-update-november-2026/"]]}
 ];
 const day=d=>new Intl.DateTimeFormat("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Amman"}).format(d).replace("كانون الأول","ديسمبر").replace("كانون الثاني","يناير");
-document.getElementById("list").innerHTML=E.map(e=>({...e,d:new Date(e.at+":00+03:00")})).filter(e=>e.d<=Date.now()).sort((a,b)=>b.d-a.d).map(e=>`<article id="brief-${e.n}"><div class="n" aria-label="Brief ${e.n}">${e.n}</div><div><h2>${e.h}</h2><p class="s"><b><bdi>${e.k}</bdi></b> · ${e.s} · ${day(e.d)}</p><ul>${e.l.map(x=>`<li><a href="${x[1]}"><bdi>${x[0]}</bdi></a></li>`).join("")}</ul>${e.t?`<p class="t">ملاحظة: ${e.t}</p>`:""}</div></article>`).join("");
+document.getElementById("list").innerHTML=E.map(e=>({...e,d:new Date(e.at+":00+03:00")})).map(e=>({...e,on:e.d<=Date.now()})).filter((e,i,a)=>e.on||a.some(x=>x.on&&+x.n>+e.n)).sort((a,b)=>b.n-a.n).map(e=>!e.on?`<article id="brief-${e.n}"><div class="n" aria-label="Brief ${e.n}">${e.n}</div><div><h2>الحلقة القادمة</h2><p class="s"><b><bdi>${e.k}</bdi></b> · ${day(e.d)}</p></div></article>`:`<article id="brief-${e.n}"><div class="n" aria-label="Brief ${e.n}">${e.n}</div><div><h2>${e.h}</h2><p class="s"><b><bdi>${e.k}</bdi></b> · ${e.s} · ${day(e.d)}</p><ul>${e.l.map(x=>`<li><a href="${x[1]}"><bdi>${x[0]}</bdi></a></li>`).join("")}</ul>${e.t?`<p class="t">ملاحظة: ${e.t}</p>`:""}</div></article>`).join("");
 }
 </script>
 </body>
